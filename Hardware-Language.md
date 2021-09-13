@@ -168,59 +168,68 @@ The memory size, keyword "size", specifies the size of the main memory connected
 ######  Cache Groupes
 The cache groupes, keyword "cache-group", are defined by a JSON Array containing cache groups. The Array is defined in ascending order, the first group will be mapped to the first set of cores on the device.
 
-#######  Cache Group
+**Cache Group**
+
 The cache group describes a single team of threads sharing the highest level cache. The parameters are definend as follows:
 
-########  Identifier 
+_Identifier_ 
+
 The identifier, keyword "identifier", is a string for each cache group. It is unique within each device. The identifier is used to name the cache group.
 
 ```
 "identifier": "1"
 ```
 
-########  Templates
+_Templates_
+
 The first parameter, identifier, must always be defined for each cache group individually. For all other parameters a template, keyword "template", can be defined. The template is a path to a predefined instantiation of a device. The path to the template file is relative to the file referencing the template. If a template file is provided within a folder "SampleFolder" within the same directory, you only need to specify the "SampleFolder" as your path. This can be utilized when defining a hardware language file with multiple instances of the same device. If a template is defined all following parameters must be specified within the template.
 
 ```
 "template": "./PathToMyTemplate/SampleCG.json"
 ```
 
-########  Cores
+_Cores_
+
 The cores, keyword "cores", specify the number of cores that are available in the cache group.
 
 ```
 "cores": "24"
 ```
 
-########  Frequency
+_Frequency_
+
 The frequency, keyword "frequency", specifies the clock frequency of the cache group in MHz.
 
 ```
 "frequency": "2400"
 ```
 
-########  Arithmetic-Units
+_Arithmetic-Units_
+
 The arithmetic-units, keyword "arithmetic-units", specifies the number of arithmetic units per core.
 
 ```
 "arithmetic-units": "4"
 ```
 
-########  Warp-Size
+_Warp-Size_
+
 The warp-size, keyword "warp-size", specifies the number of threads per warp for GPUs.
 
 ```
 "warp-size": "32"
 ```
 
-########  Vectorization
+_Vectorization_
+
 The vectorization, keyword "vectorization", specifies how the cache group can vectorize the execution (the size of the SIMD register), e.g., avx512.
 
 ```
 "vectorization": "avx512"
 ```
 
-########  Hyper-Threading
+_Hyper-Threading_
+
 The hyper-threads, keyword "hyper-threads", specify the number of possible hyperthreads per core.
 
 ```
@@ -228,34 +237,40 @@ The hyper-threads, keyword "hyper-threads", specify the number of possible hyper
 ```
 
 
-########  Caches
+_Caches_
+
 The caches, keyword "caches", are defined by a JSON Array containing caches. The Array is defined in ascending order, the closest cache is defined first.
 
-#########  Cache 
+Cache 
+
 The cache specifies an individual cache level on the device.
 
-##########  Latency
+- Latency
+
 The latency, keyword "latency", specifies the latency to this cache in µs.
 
 ```
 "latency": "500"
 ```
 
-##########  Bandwidth
+- Bandwidth
+
 The bandwidth, keyword "bandwidth", specifies the bandwidth to this cache in ./s.
 
 ```
 "bandwidth": "200000"
 ```
 
-##########  Memory Size 
+- Memory Size 
+
 The memory size, keyword "size", specifies the size of this cache in Byte.
 
 ```
 "size": "128000"
 ```
 
-##########  Cache sharing
+- Cache sharing
+
 The cache sharing, keyword "sharing", specifies the number of cores sharing this cache.
 
 ```
